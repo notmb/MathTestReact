@@ -39,7 +39,7 @@ const EditChoiceTask = (props: TaskEditorComponentProps<Task1>) => {
     Record<number, File>
   >({});
   const { isSaving, error, clearError, runWithSaving } = useTaskEditorState();
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     updateDraft(() => cloneChoiceTask(props.task));
@@ -99,11 +99,6 @@ const EditChoiceTask = (props: TaskEditorComponentProps<Task1>) => {
       alert("Потрібно увійти щоб виконати цю дію");
       return;
     }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
-      return;
-    }
-
     await runWithSaving(async () => {
       const newFiles: File[] = [];
 

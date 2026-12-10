@@ -18,7 +18,7 @@ const SelectedVariant = (props: {
   selectedVariant: string;
   navigate: (path: string) => void;
 }) => {
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   const [isDelete, setIsDelete] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,11 +47,6 @@ const SelectedVariant = (props: {
       alert("Потрібно увійти щоб виконати цю дію");
       return;
     }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
-      return;
-    }
-
     await deleteDoc(
       doc(
         db,
@@ -70,10 +65,6 @@ const SelectedVariant = (props: {
   const handleCopyToRetaking = async () => {
     if (!user) {
       alert("Потрібно увійти щоб виконати цю дію");
-      return;
-    }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
       return;
     }
     try {

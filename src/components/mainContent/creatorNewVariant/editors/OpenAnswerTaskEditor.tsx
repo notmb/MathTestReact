@@ -33,7 +33,7 @@ const readFileAsDataUrl = (file: File): Promise<string> =>
 
 const OpenAnswerTaskEditor = ({ taskDraft }: OpenAnswerTaskEditorProps) => {
   const { state, setTaskItems, updateTaskDraft } = useVariantDraftContext();
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   const handleTaskTextChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     const nextText = event.currentTarget.value;
@@ -178,30 +178,6 @@ const OpenAnswerTaskEditor = ({ taskDraft }: OpenAnswerTaskEditorProps) => {
         errorMessage: null,
       };
     });
-
-    if (isDemo) {
-      alert("Demo mode: Варіант не буде збережено");
-      updateTaskDraft(taskDraft.numberTask, (current) => {
-        if (current.type !== "openAnswer") {
-          return current;
-        }
-
-        return {
-          ...current,
-          status: "saved",
-          errorMessage: null,
-        };
-      });
-
-      setTaskItems(
-        state.taskItems.map((item) =>
-          item.numberTask === taskDraft.numberTask
-            ? { ...item, taskIsAdded: true }
-            : item,
-        ),
-      );
-      return;
-    }
 
     try {
       await saveTask({

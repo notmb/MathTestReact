@@ -30,7 +30,7 @@ const EditOpenAnswerTask = (props: TaskEditorComponentProps<Task3>) => {
   );
   const [taskPictureFile, setTaskPictureFile] = useState<File | null>(null);
   const { isSaving, error, clearError, runWithSaving } = useTaskEditorState();
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     updateDraft(() => cloneOpenAnswerTask(props.task));
@@ -49,11 +49,6 @@ const EditOpenAnswerTask = (props: TaskEditorComponentProps<Task3>) => {
       alert("Потрібно увійти щоб виконати цю дію");
       return;
     }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
-      return;
-    }
-
     await runWithSaving(async () => {
       await saveEditedTask({
         draft,

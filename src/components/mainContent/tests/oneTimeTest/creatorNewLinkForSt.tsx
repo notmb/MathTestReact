@@ -38,7 +38,7 @@ const CreatorNewLinkForStudent = (props: {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { dataVariant } = useVariantContext();
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     let cancelled = false;
@@ -91,11 +91,6 @@ const CreatorNewLinkForStudent = (props: {
       alert("Потрібно увійти щоб виконати цю дію");
       return;
     }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
-      return;
-    }
-
     const linkDocId = `${selectedStudentId}_${props.selectedVariant}`;
     const docRef = doc(db, "Subjects", "Math", "TestLinks", linkDocId);
     const docSnap = await getDoc(docRef);

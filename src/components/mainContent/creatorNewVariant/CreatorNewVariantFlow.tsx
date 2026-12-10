@@ -13,7 +13,7 @@ import { useAuth } from "../../../auth/useAuth";
 const CreatorNewVariantFlow = () => {
   // ховає велику форму загальних даних варіанта
   const [isMetaCollapsed, setIsMetaCollapsed] = useState(false);
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
   const {
     state,
     initializeTasks, //створює внутрішню структуру задач загалом
@@ -38,18 +38,6 @@ const CreatorNewVariantFlow = () => {
     const taskCount = Number(state.meta.numberOfTasks);
     if (!user) {
       alert("Потрібно увійти, щоб виконати цю дію");
-      return;
-    }
-    if (isDemo) {
-      alert("Demo mode: Варіант не буде збережено.");
-      setErrorMessage(null);
-      setStatus("creating");
-      patchMeta({
-        variantId: `demo-${Date.now()}`,
-      });
-      initializeTasks(taskCount);
-      setStatus("ready"); // базовий етап завершено
-      setIsMetaCollapsed(true);
       return;
     }
     try {

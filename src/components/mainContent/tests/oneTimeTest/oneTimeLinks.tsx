@@ -35,7 +35,7 @@ const OneTimeLinks = (props: {
   const [copiedLinkId, setCopiedLinkId] = useState<string | null>(null);
   const [fetchStatus, setFetchStatus] = useState<FetchStatus>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   const { selectedVariant } = props;
   useEffect(() => {
@@ -92,10 +92,6 @@ const OneTimeLinks = (props: {
   const removeLink = async (linkId: string) => {
     if (!user) {
       alert("Потрібно увійти щоб виконати цю дію");
-      return;
-    }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
       return;
     }
     try {

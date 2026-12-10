@@ -62,7 +62,7 @@ const EditComparisonTask = (props: TaskEditorComponentProps<Task2>) => {
   >({});
   const { isSaving, error, setError, clearError, runWithSaving } =
     useTaskEditorState();
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     updateDraft(() => cloneComparisonTask(props.task));
@@ -126,11 +126,6 @@ const EditComparisonTask = (props: TaskEditorComponentProps<Task2>) => {
       alert("Потрібно увійти щоб виконати цю дію");
       return;
     }
-    if (isDemo) {
-      alert("Demo mode: Ця дія недоступна");
-      return;
-    }
-
     const validationError = validateDraft();
 
     if (validationError) {

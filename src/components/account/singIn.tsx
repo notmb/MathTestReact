@@ -3,10 +3,6 @@ import { useImmer } from "use-immer";
 import { auth } from "../../firebaseConfig";
 import PersonalAccount from "./personalAccount";
 
-const DEMO_LOGIN = "demouser@gmail.com";
-const DEMO_PASS = "DEMOuser";
-// const DEMO_PASS = "";
-
 const SingIn = (props: { navigate: (path: string) => void }) => {
   const [formData, updateFormData] = useImmer({
     email: "",
@@ -27,16 +23,6 @@ const SingIn = (props: { navigate: (path: string) => void }) => {
 
     try {
       await signInWithEmailAndPassword(auth, formData.email, formData.password);
-      props.navigate("/MathTestReact/main");
-    } catch (error) {
-      console.error("Sign in error:", error);
-      alert("Sign in failed: " + (error as Error).message);
-    }
-  };
-
-  const handleDemoUserSignIn = async () => {
-    try {
-      await signInWithEmailAndPassword(auth, DEMO_LOGIN, DEMO_PASS);
       props.navigate("/MathTestReact/main");
     } catch (error) {
       console.error("Sign in error:", error);
@@ -80,18 +66,6 @@ const SingIn = (props: { navigate: (path: string) => void }) => {
           Увійти
         </button>
       </form>
-
-      <div className="account-divider">
-        <span>або</span>
-      </div>
-
-      <button
-        className="account-secondary-button"
-        type="button"
-        onClick={handleDemoUserSignIn}
-      >
-        Переглянути демо
-      </button>
 
       {/* <p className="account-switch-text">
         Немає акаунта?{" "}

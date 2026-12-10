@@ -19,7 +19,7 @@ const AddNewStudent = (props: {
   const [name, setName] = useState("");
   const [testResults, setTestResults] = useState("");
   const [testResultsRetaking, setTestResultsRetaking] = useState("");
-  const { user, isDemo } = useAuth();
+  const { user } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,11 +27,6 @@ const AddNewStudent = (props: {
       alert("You need to log in to perform this action");
       return;
     }
-    if (isDemo) {
-      alert("This action is not available in demo mode.");
-      return;
-    }
-
     const arrTestResults =
       testResults.trim() === ""
         ? []
