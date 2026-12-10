@@ -3,6 +3,7 @@ import Answers from "../elementsForReviewTest/answersForTaskChoise";
 import ComparisonData from "../elementsForReviewTest/comparison";
 import { isTask1, isTask2, isTask3 } from "../taskGuards";
 import { useVariantContext } from "../variantContext";
+import { isCorrectNumberAnswer } from "./shared/numberAnswer";
 
 type UserAnswerValue = string | Record<string, string> | null | undefined;
 
@@ -56,7 +57,13 @@ const getAnswerStateClass = (task: unknown, answer: UserAnswerValue) => {
     return "test-results-sticky-answer-item-incorrect";
   }
 
-  if (isTask1(task) || isTask3(task)) {
+  if (isTask3(task)) {
+    return isCorrectNumberAnswer(answer, task.correctAnswer)
+      ? "test-results-sticky-answer-item-correct"
+      : "test-results-sticky-answer-item-incorrect";
+  }
+
+  if (isTask1(task)) {
     return answer === task.correctAnswer
       ? "test-results-sticky-answer-item-correct"
       : "test-results-sticky-answer-item-incorrect";

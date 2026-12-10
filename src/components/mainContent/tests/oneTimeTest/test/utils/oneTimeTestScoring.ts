@@ -1,5 +1,6 @@
 import type { Tasks } from "../oneTimeTest.types";
 import { isTask1, isTask2, isTask3 } from "../../../taskGuards";
+import { isCorrectNumberAnswer } from "../../shared/numberAnswer";
 
 export type PointsForTasks = Record<string, number>;
 
@@ -37,12 +38,6 @@ const getNmtMark = (sum: number): number | string => {
 
   if (sum < 5) return "point<5, не пройдено";
   return map[sum] ?? "помилка результату";
-};
-
-const normalizeNumberAnswer = (value: unknown): number | null => {
-  if (typeof value !== "string" && typeof value !== "number") return null;
-  const num = Number(String(value).replace(",", ".").trim());
-  return Number.isFinite(num) ? num : null;
 };
 
 const scoreComparisonAnswer = (
@@ -99,9 +94,7 @@ export const buildResultDetails = (
     }
 
     if (isTask3(task)) {
-      const correct = normalizeNumberAnswer(task.correctAnswer);
-      const user = normalizeNumberAnswer(userAnswer);
-      if (correct !== null && user !== null && correct === user) {
+      if (isCorrectNumberAnswer(userAnswer, task.correctAnswer)) {
         points = 2;
       }
       pointsForTasks[taskId] = points;
